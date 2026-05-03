@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Invitation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1 class="logo">BM SAMUEL</h1>
+  <h2 class="subtitle">soirée de folie!!</h2>
+
+  <div id="countdown3d"></div>
+
+  <form id="form">
+    <input type="text" id="nom" placeholder="Nom" required>
+
+    <select id="status">
+      <option value="present">aura la joie de participer</option>
+      <option value="absent">ne pourra malheureusement pas être présent</option>
+      <option value="indecis">doit encore réfléchir</option>
+    </select>
+
+    <input type="number" id="personnes" placeholder="Nombre de personnes" required>
+
+    <textarea id="message" placeholder="Message personnel"></textarea>
+
+    <button type="submit">Valider</button>
+  </form>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

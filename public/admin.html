@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Admin</title>
+
+<style>
+body { font-family: Arial; background: #111; color: white; padding: 20px; }
+h1 { color: gold; }
+
+table { width: 100%; border-collapse: collapse; background: #1a1a1a; }
+th, td { padding: 10px; }
+th { background: #222; color: gold; }
+
+button { padding: 5px 10px; margin: 2px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h1>📊 Admin</h1>
+
+<div>
+  <input type="text" id="newNom" placeholder="Nom invité">
+  <button onclick="addGuest()">➕ Ajouter</button>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Statut</th>
+<th>Personnes</th>
+<th>Message</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+
+<script>
+fetch("/admin")
+.then(res => res.json())
+.then(data => {
+  const tableBody = document.getElementById("tableBody");
+
+  data.forEach(d => {
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+<td>${d.nom}</td>
+<td>
+<select id="status-${d.nom}">
+<option value="present">Présent</option>
+<option value="absent">Absent</option>
+<option value="indecis">Indécis</option>
+</select>
+</td>
+<td><input type="number" id="pers-${d.nom}" value="${d.personnes}"></td>
+<td><input type="text" id="msg-${d.nom}" value="${d.message || ""}"></td>
+<td>
+<button onclick="updateGuest('${d.nom}')">💾</button>
+<button onclick="deleteGuest('${d.nom}')">🗑️</button>
+</td>
+`;
+
+    tableBody.appendChild(tr);
+  });
+});
+
+function addGuest() {
+  const nom = document.getElementById("newNom").value;
+
+  fetch("/add", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ nom })
+  })
+  .then(() => location.reload());
+}
+
+function updateGuest(nom) {
+  fetch("/update", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      nom,
+      status: document.getElementById(`status-${nom}`).value,
+      personnes: document.getElementById(`pers-${nom}`).value,
+      message: document.getElementById(`msg-${nom}`).value
+    })
+  })
+  .then(() => location.reload());
+}
+
+function deleteGuest(nom) {
+  fetch("/delete", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ nom })
+  })
+  .then(() => location.reload());
+}
+</script>
+
+</body>
+</html>
